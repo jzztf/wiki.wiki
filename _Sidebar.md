@@ -1,4 +1,1 @@
-Contact:
-
-- [Github]()
-- [Email](zhangtengfei@yandex.com)
+<<GlobalTOC(AllPages)>>
