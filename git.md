@@ -1,4 +1,6 @@
-[TOC]
+[[_TOC_]]
+
+## [git magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/zh_cn/index.html)
 
 ## 保存状态
 
@@ -112,11 +114,4 @@ $ git diff 24f4 319d
 ```bash
 $ git watchchanged --since=“2 weeks ago”
 ```
-
-- 自上次提交后有什么不同
-
-```bash
-$ git diff
-```
- 
 
