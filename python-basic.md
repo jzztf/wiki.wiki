@@ -40,6 +40,7 @@ greet.lower()
 ```python
 greet.title()
 'Hello World'
+```
 
 - 拼接字符串
 
