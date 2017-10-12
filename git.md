@@ -1,6 +1,5 @@
-[[_TOC_]]
+[[_TOC_|levels=3]]
 
-## [git magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/zh_cn/index.html)
 
 ## 保存状态
 
@@ -115,3 +114,7 @@ $ git diff 24f4 319d
 $ git watchchanged --since=“2 weeks ago”
 ```
 
+## 一些参考：
+
+- [git magic](http://www-cs-students.stanford.edu/~blynn/gitmagic/intl/zh_cn/index.html)
+- [25个git建议](http://www.techug.com/post/25-git-tips.html)
