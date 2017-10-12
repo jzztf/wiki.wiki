@@ -3,7 +3,75 @@
 ## 变量和简单数据类型
 
 ### 变量
+
+变量：存储一个值——与变量相关联的信息
+
+变量名命名规则：
+
+- 变量名只能包含字母、数字和下划线。变量名可以是子母和下划线开头，但不能是数字开头。
+- 变量名不能有空格，但可以用下划线分割单词
+- 不要将Python关键字用作变量名，如if,as等。
+- 变量名应简短而具有描述性。
+- 慎用小写字母“l”和大写字母“O”，因为其与数字“1”和“0”太像。
+
 ### 字符串
+
+字符串：一系列字符，用引号括起来，可以是单双引号
+
+字符串的方法
+
+- 大写
+
+```python
+greet = “hello world”
+greet.upper()
+'HELLO WORLD'
+```
+
+- 小写
+
+```python
+greet.lower()
+'hello world'
+```
+
+- 大写开头
+
+```python
+greet.title()
+'Hello World'
+
+- 拼接字符串
+
+```python
+greet = greet + "!"
+greet
+'hello world!'
+```
+
+- 制表符换行符添加空白
+
+```python
+greet = "\t" + greet + "\n"
+print(greet)
+	hello world
+
+```
+ 
+- 删除空白
+
+```python
+print(greet.rstrip()) # 删除左空白
+     hello world
+
+print(greet.lstrip()) # 删除右空白
+hello world
+``` 
+
+注意：
+
+- 使用字符串时需注意单撇号，单双引号包含关系避免出错
+
 ### 数字
 ### 注释
 
