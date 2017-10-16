@@ -1,0 +1,8 @@
+# gollum 启动错误
+
+可尝试
+
+- `/bin/bash --login`
+- `gollum`
+
+
