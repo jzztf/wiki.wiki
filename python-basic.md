@@ -536,39 +536,282 @@ Value: female
 
 ### input()使用
 
+- `input()`函数允许接受参数，向用户提示填写内容
 
-### while循环简介
+```python
+#!/user/bin/env python3
+name = input("Enter your name: ")
+print("Hello " + name)
+---
+$ python3 name.py 
+Enter your name: john
+Hello john!
+```
+
+- `+=`符号
+
+```python
+name = 'john'
+name += '-conna'
+print(name)
+---
+‘john-conna’
+```
+
+- 使用`int`函数来获得数值输入
+
+```python
+age = input('Enter your age: ')
+age = int(age) # 将字符串数字修改为整数型
+```
+
+- 求模运算`%`，将两个数相处并返回余数，可以用此求奇偶数
+
+```python
+number = input('Enter a number: ')
+number = int(number)
+
+if number%2 == o:
+    print('Number is even')
+else:
+    print('Number is odd')
+```
+
+## while循环简介
+
+for循环针对一个集合中的每个元素，而while循环能一直循环下去，直到条件不满足
+
+```python
+current_number = 1
+while current_number <= 5:
+    print(current_number)
+    current_number += 1
+```
+
+- 让用户选择何时退出
+
+```python
+promot = "Tell me something, and I whill repeat it to you"
+promot += "\n Enter 'q' to quit!"
+
+message = ""
+while message != 'q': # 确定用户输入‘q’即可退出
+    message = input(promot)
+    print(message)
+```
+
+- 使用标志
+
+```python
+promot = "Tell me something, and I whill repeat it to you"
+promot += "\n Enter 'q' to quit!"
+
+active = True 
+while active:
+    message = input(prompt)
+    
+    if message == 'q':
+        active = False
+    else:
+        print(message)
+```
+
+active 就是个标志，如果输入框没有活动，那么就会终止循环，输入为‘q’也会终止循环
+
+- 使用break退出
+
+`break`语句，是在触发了某个条件后终止了循环
+
+- 使用continue退出
+
+`continue`语句，是在条件没得到满足时中止循环，在条件满足后可以再次恢复循环
+
+- 避免无限循环
+
+`ctrl + c`可终止循环
+
 ### 使用while循环处理列表和字典
 
-## 函数
+- 在列表之间移动元素
 
-### 定义函数
-### 传递实参
-### 返回值
-### 传递列表
-### 传递任意数量的实参
-### 将函数存储在模块中
-### 函数编写指南
+```python
+colors = ['red', 'green', 'blue', 'black']
+colors_used = []
 
-## 类
+while colors:
+    colors_used = colors.pop()
+    print(colors_used)
+    
+print(colors)
+print(colors_used)
+```
 
-### 创建和使用类
-### 使用类和实例
-### 继承
-### 导入类
-### python标准库
+- 删除包含特定值的列表元素
 
-## 文件和异常
 
-### 从文件读取数据
-### 写入文件
-### 异常
-### 存储数据
+```python
+colors = ['red', 'green', 'blue', 'black']
+
+while 'red' in colors:
+    colors.remove('red')
+    
+print(colors)
+```
+
+- 使用用户输入来填充字典
+
+```python
+user_info = {}
+
+active = True
+
+while active:
+    name = input("Enter your name: ")
+    age = input("Enter your age")
+    user_info[name] = age
+
+    repeat = input("continue?(yes/not)")
+    if repeat == 'not':
+        active = False
+        
+    print(user_info)
+```
+
+# 函数
+
+## 定义函数
+
+```python
+def greet(): # 定义函数
+    ‘’‘注释，说明函数是用来做什么的’‘’
+    print('Hello')
+
+greet() # 调用函数
+```
+
+## 传递实参
+
+```python
+def greet(name): # 需要参数的函数 
+    print('Hello' + name + '!')
+
+greet('john') # 需要参数的函数在调用时，也需要提供参数
+```
+
+- 实参和形参
+
+“name”是一个形参---函数完成工作需要的一项；‘John’是一个实参，是调用函数时传递给函数的参数
+
+- 位置实参
+
+调用函数时，调用使用的每个实参都对应函数定义的一个形参，这种关联基于位置上的一致，这样的实参就是位置实参
+
+```python
+def describe_flowser(type, color):
+    print('This ' + type + ' is ' + color + '.')
+    
+describe_flowser('rose', 'red')
+```
+
+- 关键字实参
+
+```python
+def describe_flowser(type, color):
+    print('This ' + type + ' is ' + color + '.')
+    
+describe_flowser(type = 'rose', color = 'red')
+describe_flowser(color = 'white', type = 'dasiy')
+```
+
+- 默认值
+
+```python
+def describe_flowser(type, color = 'red'):
+    print('This ' + type + ' is ' + color + '.')
+    
+describe_flowser(type = 'rose', color = 'red')
+describe_flowser(type = 'rose')
+```
+
+在函数定义时给一个默认值，在调用函数时不提供对应实参就会使用默认参数
+
+- 等效函数调用
+
+使用赋值调用或者直接按照位置参数对应调用是等效的
+
+## 返回值
+
+函数并非总是直接显示输出，相反它可以处理一些数据，并返回一个或一组值，函数返回的值称为返回值
+
+- 返回简单值
+
+```python
+def get_formated_name(first_name, last_name):
+    full_name = first_name + ' ' + last_name
+    return full_name.title()
+    
+musician = get_formated_name('jimi', 'hendrix')
+print(muscian)
+```
+
+- 让实参可选
+
+```python
+def get_formated_name(first_name, middle_name = '', last_name):
+    full_name = first_name + ' ' + middle_name + ' ' + last_name
+    return full_name.title()
+    
+musician = get_formated_name('jimi', 'hendrix')
+print(muscian)
+```
+
+提供一个空的形参，在提供实参时，可以可有可无
+
+- 返回字典
+
+```python
+def build_person(first_name, last_name):
+    person = {'first': firstname, 'last': last_name}
+    return preson
+    
+musician = build_person('jimi', 'hendrix')
+print(musician)
+```
+
+## 传递列表
+
+
+
+## 传递任意数量的实参
+
+## 将函数存储在模块中
+
+## 函数编写指南
+
+# 类
+
+## 创建和使用类
+
+## 使用类和实例
+
+## 继承
+
+## 导入类
+
+## python标准库
+
+# 文件和异常
+
+## 从文件读取数据
+
+## 写入文件
+
+## 异常
+
+## 存储数据
 
 ## 测试代码
 
-### 测试代码
-### 测试类
-```
+## 测试代码
 
-```
+## 测试类
