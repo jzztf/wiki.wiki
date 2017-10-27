@@ -780,19 +780,186 @@ print(musician)
 
 ## 传递列表
 
-
+```python
+def greet_users(names):
+    for name in names:
+        msg = "Hello " + name.title() + "!"
+        print(msg)
+        
+usernames = ['john', 'david', 'alex']
+greet_users(usernames)
+```
 
 ## 传递任意数量的实参
 
+- 使用`*`号，让python创建了一个以'colors'命令的元组
+- 使用`**`号，创建了一个以'colors'命名的字典
+- 位置实参最先考虑，其次是其他的关键字实参等
+
+
+```python
+def set_colors(*colors):
+    print(colors)
+    
+set_colors('red')
+set_colors('red', 'blue', 'white')
+```
+
 ## 将函数存储在模块中
+
+函数的优点之一就是可以使代码块和主程序分离，通过给函数制定可描述性名称，可让主程序理解得多一些。更进一步，可以将函数存储在模块中，再将模块倒入程序中调用函数。
+
+- **导入整个模块**`import module_name`，之后调用函数可以使用`module_name.function_name()`
+- **导入特定函数**`from module_name import function_name`，因为是特定函数，**无需点号表示法**
+- **使用`as`给特定函数重新命名**`from module_name import funtion_name as new_function_name`，因为重新命了名，所以使用函数可以直接使用重命名的函数
+- **使用`as`给模块重新命名**
+- **导入模块中所有函数** `from module_name import *`**慎用！！！**，因为导入所有函数，**无需点号表示法**，可以直接使用函数
+
 
 ## 函数编写指南
 
+- 给函数指定描述性名称且只在其中使用**小写字母和下划线**
+- 给模块命名时也应该 遵循以上原则
+- 给形参指定默认值，或者对于函数调用关键字实参时，**等号两边不留空白**
+- 如果形参数量太多以至于超过79个字符，可在写下小括号后换行，两次‘tab’键，区别于函数体的缩进
+- 如果程序或模块包含多个函数，可使用**两行空行**将相邻函数分开
+- 所有import语句都应放在文件开头；除非开头是用了注释来描述整个程序
+
+
 # 类
+
+类可以将函数和数据整齐的封装起来
 
 ## 创建和使用类
 
+在python中首字母大写的名称指的是类，类可以理解成了类别，包含了一些共性信息
+
+### 创建类
+
+```python
+Class Dog():
+    """模拟小狗的简单类"""
+    def __init__(self, name, age):
+        """初始化属性name和"""
+        self.name = name
+        self.age = age
+    
+    
+    def sit(self):
+        """模拟坐"""
+        print(self.name.title() + "is sitting!")
+        
+        
+    def roll_over(self):
+        """模拟打滚"""
+        print(self.name.title() + "rolled over!")
+```
+
+**注意**:
+- 类中的函数称为方法
+- `__init__()`是一个特殊的方法，每次根据Dog类创建实例，都会自动运行
+- 每个与类相关联的方法调用都会自动传递实参self，它是用来指向实例本身的引用
+- 以self为前缀的变量可以供类中所有方法使用
+- self.name获取存储在形参name中的值，并将其存储到变量name中去
+
+
+### 创建实例
+
+```python
+Class Dog():
+---snip---
+
+my_dog = ('white', 5)
+
+print(my_dog.name)
+print(my_dog.age)
+```
+
+**注意**：
+- `my_dog = ('white', 5)`就是创建的实例
+- `my_dog.name`此时就调用`__init__()`方法，关于”self是对自身实例的引用“，这里可以理解一下，`my_dog`就是一个实例，`my_dog.name`其实就是`self.name`，自然对应的`my_dog.name == self.name == 实例中的变量‘white’`
+
+### 访问属性
+
+访问实例的属性，可以使用句点表示法
+
+```python
+Class Dog():
+---snip---
+my_dog = Dog('white', 5)
+
+print(my_dog.name) # 打印my_dog的属性name
+print(my_dog.age) # # 打印my_dog的属性age
+```
+
+### 调用方法
+
+类中的函数叫做方法，调用方法，也是用句点分开
+
+```python
+Class Dog():
+---snip---
+my_dog = Dog('white', 5)
+
+my_dog.sit() # 调用my_dog的‘sit()’方法
+my_dog.roll_over() # 调用my_dog的‘roll_over()’方法
+```
+
+### 创建多个实例
+
+```python
+Class Dog():
+---snip---
+my_dog = Dog('white', 5)
+your_dog = Dog('black', 3)
+
+my_dog.sit()
+my_dog.roll_over()
+your_dog.sit()
+your_dog.roll_over()
+```
+
 ## 使用类和实例
+
+### 给属性指定默认值
+
+```python
+class Dog():
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+        self.color = 'white' # 给属性指定默认值
+        
+        
+    def describe_dog(self):
+        print(self.name.title() + " is " + str(self.age) + " years old, whith " + self.color + " color.")
+        
+my_dog = Dog('abi', 4)
+my_dog.describe_dog()
+```
+
+
+### 修改属性的值
+
+- 直接修改属性的值
+
+```python
+my_dog = Dog('abi', 4)
+my_dog.age = 5 # 引入实例后，直接修改属性的值
+my_dog.describe_dog()
+```
+- 通过方法修改属性的值，递增修改值
+
+```python
+---snip---
+def update_age(self, age_add):
+    self.age += age_add # 对属性递增
+    
+my_dog = Dog('abi', 4)
+my_dog.update_age(1) # 类中添加修改属性的方法，使用方法修改属性
+my_dog.describe_dog()
+```
 
 ## 继承
 
