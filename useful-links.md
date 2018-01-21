@@ -69,6 +69,7 @@
 
 1. [zsh设置指南](http://wdxtub.com/2016/02/18/oh-my-zsh/)
 2. [sublime注册码](https://gist.github.com/axhello/b97306fb3d1b297cf4e2b082214d619d)
+3. [listly-网页生成列表](https://www.listly.io/)
 
 ## 图像处理
 
