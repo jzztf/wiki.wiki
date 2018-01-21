@@ -74,6 +74,7 @@
 ## 图像处理
 
 1. [在线photoshop](http://www.uupoop.com/)
+2. [免费图库-高清壁纸](https://pixabay.com/)
 
 ## windows精简工具
 
