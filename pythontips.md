@@ -5,7 +5,54 @@
 ## 1. *args and **kargs
 ## 2. Debugging
 ## 3. Gnerators
-## 4. Map,Filter and Reduce
+## 4. Map, Filter and Reduce
+
+- Map函数
+> map函数将一个列表中的元素应用给定函数
+
+用法: `map(function_to_apply, list_of_inputs)`
+
+实例:
+
+```python
+>>> def times(x):
+...     return x ** 2
+... 
+>>> map(times,[x for x in range(5)])
+<map object at 0xb767a84c>
+>>> list(map(times,[x for x in range(5)]))
+[0, 1, 4, 9, 16]
+# map中"function_to_apply"是对函数的引用,并非调用,不需要括号
+```
+
+- Filter
+> filter函数创建一个由函数"function_to_apply"执行后返回True的元素构成的列表
+
+用法: `filter(function_to_apply, list_of_inputs)`
+
+实例:
+
+```python
+list(filter(lambda y: y < 0, [x for x in range(-5,5)]))
+[-5, -4, -3, -2, -1]
+```
+
+- Reduce
+> reduce函数先对集合中的第1,2个元素操作,然后将结果和第3个元素操作,也可以添加初始值
+
+用法: `reduce(function, iterable[, initializer])`
+
+实例:
+
+```python
+>>> from functools import reduce
+>>> reduce(lambda x,y: x+y,[i for i in range(5)])
+10
+# 设定初始值
+>>> reduce(lambda x,y: x*y,[i for i in range(1,4)],2)
+12
+```
+
 ## 5. set Data Structure
 ## 6. Ternary Operators
 ## 7. Decorators
