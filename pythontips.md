@@ -59,7 +59,48 @@ list(filter(lambda y: y < 0, [x for x in range(-5,5)]))
 ## 8. Global & Return
 ## 9. Mutation
 ## 10. __slots__ Magic
-## 11. Vitual Environmaent
+## 11. Virtual Environmaent
+
+"virtualenv"是python的包管理工具,创建一个独立的开发环境;
+现在有pipenv融合了virtualenv和pip的功能.
+
+- virtualenv
+
+安装: `pip install virtualenv`
+
+使用:
+```bash
+# 进入项目目录
+$ virtualenv myvenv_name
+# 可用参数
+$ virtualenv myvenv_name --no-site-packages # 创建独立于系统的环境
+$ virtualenv myvenv_name --python=python3  # 创建指定python版本的开发环境
+$ source ./myvenv_name/bin/activate  # 激活虚拟环境
+(e)$ pip install packages # 安装该项目所需python包
+$ deactivate  # 退出虚拟环境
+```
+
+- pipenv
+
+安装: `pip install pipenv`
+
+使用:
+
+```bash
+# 进入项目目录
+$ pipenv install
+# 常用参数
+$ pipenv --help  # 寻求帮助
+$ pipenv install --three  # 安装python3, 也可以指定安装具体版本
+# pipenv会在工作目录下生成"Pipfile"文件,如果需要修改pip安装源可以在这里修改
+$ pipenv install package  # 安装包
+$ pipenv graph  # 查看当前包
+$ pipenv shell  # 进入虚拟环境
+$ exit # 退出虚拟环境
+$ pipenv --rm  # 删除当前虚拟环境
+```
+
+
 ## 12. Collection
 ## 13. Enumerate
 ## 14. Object introspection
