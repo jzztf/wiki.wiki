@@ -60,6 +60,8 @@ app = Flask(__name__)
 
 from app import routes
 ```
+> routes模块要引入Flask对象app,为防止循环引入,在app应用里就在底部引用routes.
+
 
 ```python
 # app/routes.py
